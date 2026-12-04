@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hassiel Leonardo Barriga Jimenez | Boxeador Profesional — CV & Patrocinios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fff7fa;
+      --border: #f3d6e2;
+      --border-subtle: #e9e9ec;
+      --text-main: #0f0f11;
+      --text-muted: #52525b;
+      --accent: #f4a4c0;
+      --accent-soft: #fde8ef;
+      --accent-dark: #d96b94;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    /* BARRA SUPERIOR CON LOGO (SE OCULTA AL BAJAR Y REAPARECE AL SUBIR) */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.4rem;
+      z-index: 1000;
+      transform: translateY(0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-bar.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    .brand-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      height: 44px;
+    }
+
+    .brand-logo-slot img {
+      max-height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .top-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 0.32rem 0.65rem;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .top-nav a:hover {
+      background: var(--accent-soft);
+    }
+
+    /* CARRUSEL A PANTALLA COMPLETA CON DIFUMINADO INFERIOR */
+    .fullscreen-carousel {
+      position: relative;
+      width: 100vw;
+      max-width: 100%;
+      height: 100vh;
+      min-height: 540px;
+      max-height: 920px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      z-index: 1;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* DIFUMINADO EN LA PARTE INFERIOR DE LAS IMÁGENES */
+    .carousel-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44%;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 247, 250, 0.65) 55%,
+        #ffffff 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.6rem;
+      z-index: 4;
+    }
+
+    .carousel-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--text-main);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: var(--accent);
+    }
+
+    /* CONTENEDOR DE SECCIONES */
+    .container {
+      max-width: 1020px;
+      margin: -48px auto 0;
+      padding: 0 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .sheet-section {
+      position: relative;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .sheet-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 26px;
+      padding: 2.1rem;
+      box-shadow: 0 -10px 28px rgba(15, 15, 17, 0.05),
+                  0 18px 40px rgba(15, 15, 17, 0.08);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-dark);
+    }
+
+    /* SECCIÓN DE PERFIL CON IMAGEN DE RING A TODA LA SECCIÓN */
+    .profile-ring-full {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.9) 0%,
+          rgba(255, 247, 250, 0.85) 55%,
+          rgba(253, 232, 239, 0.78) 100%
+        ),
+        url("ring.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .profile-ring-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-dark);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 span {
+      background: linear-gradient(transparent 58%, var(--accent-soft) 58%);
+      padding: 0 0.15em;
+      border-radius: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 62ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.84rem 1.45rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: #ffffff;
+      border: 1px solid var(--text-main);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* ESTADÍSTICAS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 20px;
+      padding: 1.3rem 1rem;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(15, 15, 17, 0.06);
+    }
+
+    .stat-box.featured {
+      background: var(--surface-soft);
+      border-color: var(--accent-dark);
+    }
+
+    .stat-value {
+      font-size: 1.95rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* DOS COLUMNAS EN ESCRITORIO / TARJETAS SEPARADAS EN CELULAR */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.35rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h2::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--text-main);
+    }
+
+    .achievements-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .achievements-list li {
+      position: relative;
+      padding: 0.62rem 0.85rem 0.62rem 2.05rem;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .achievements-list li::before {
+      content: "★";
+      position: absolute;
+      left: 0.78rem;
+      top: 0.58rem;
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: grid;
+      gap: 0.82rem;
+    }
+
+    .specs-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.62rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.91rem;
+    }
+
+    .specs-list span:first-child {
+      color: var(--text-muted);
+    }
+
+    .specs-list span:last-child,
+    .specs-list a.action-link {
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    a.action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      padding: 0.34rem 0.75rem;
+      border-radius: 9px;
+      transition: all 0.2s ease;
+    }
+
+    a.action-link:hover {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+    }
+
+    .channel-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* PATROCINADORES CON IMAGEN A TODA LA SECCIÓN + CRONÓMETRO EN ROSA PASTEL */
+    .sponsor-card-full {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9) 0%,
+          rgba(255, 247, 250, 0.86) 52%,
+          rgba(255, 255, 255, 0.92) 100%
+        ),
+        url("patrocinadores.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .sponsor-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .promo-highlight {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-dark);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    /* SECCIÓN DE CUENTA REGRESIVA EN ROSA PASTEL */
+    .countdown-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--accent);
+      border: 1.5px solid var(--accent-dark);
+      border-radius: 20px;
+      padding: 1.15rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 8px 24px rgba(15, 15, 17, 0.08);
+      transition: all 0.4s ease;
+    }
+
+    .countdown-box.fight-day-active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 55%, var(--accent) 100%);
+      border: 2px solid var(--text-main);
+      animation: victoryPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes victoryPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 164, 192, 0.75), 0 12px 28px rgba(15, 15, 17, 0.14);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(244, 164, 192, 0), 0 16px 34px rgba(217, 107, 148, 0.28);
+        transform: scale(1.012);
+      }
+    }
+
+    .victory-banner {
+      display: none;
+      text-align: center;
+      padding: 1.2rem 1rem;
+      border-radius: 16px;
+      background: var(--text-main);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      animation: popInBanner 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .victory-banner.is-shown {
+      display: block;
+    }
+
+    .victory-banner .victory-kicker {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .victory-banner h3 {
+      font-size: clamp(1.25rem, 3.2vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .victory-banner h3 span {
+      color: var(--accent);
+    }
+
+    .victory-banner p {
+      font-size: 0.9rem;
+      color: #e4e4e7;
+    }
+
+    @keyframes popInBanner {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -14px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      opacity: 0.92;
+      animation: confettiFall linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(240px) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .countdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .countdown-live-pill {
+      background: #ffffff;
+      border: 1px solid var(--text-main);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    /* CUADROS DE DÍAS, HORAS, MINUTOS Y SEGUNDOS (NO ROSA PASTEL) */
+    .time-unit {
+      background: #ffffff;
+      border: 1.5px solid var(--text-main);
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 15, 17, 0.06);
+    }
+
+    .time-number {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sponsor-tier {
+      border: 1.5px dashed var(--accent-dark);
+      border-radius: 18px;
+      padding: 1.35rem;
+      background: rgba(255, 247, 250, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sponsor-tier strong {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sponsor-tier p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* TARJETA DE CONTACTO */
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface-soft);
+      border-color: var(--accent-dark);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    /* PIE DE PÁGINA EN COLOR NEGRO CON INSTAGRAM CENTRADO */
+    .site-footer-black {
+      background: #0f0f11;
+      color: #ffffff;
+      border-top: 3px solid var(--accent);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    .footer-black-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+
+    .footer-ig-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--accent);
+      border: 1.5px solid #ffffff;
+      padding: 0.58rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .footer-ig-center:hover {
+      background: #ffffff;
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .footer-black-copy {
+      font-size: 0.8rem;
+      color: #a1a1aa;
+    }
+
+    /* EFECTO TARJETAS APILADAS TIPO MERCADO PAGO EN CELULAR */
+    @media (max-width: 820px) {
+      .fullscreen-carousel {
+        height: 78vh;
+        min-height: 440px;
+      }
+
+      .top-nav {
+        gap: 0.25rem;
+        font-size: 0.76rem;
+      }
+
+      .top-nav a {
+        padding: 0.28rem 0.45rem;
+      }
+
+      .container {
+        margin-top: -36px;
+        gap: 1.1rem;
+        padding: 0 0.75rem 2.5rem;
+      }
+
+      .two-col {
+        display: contents;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        background: #ffffff;
+        padding: 1rem;
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent);
+        box-shadow: 0 -10px 26px rgba(15, 15, 17, 0.08),
+                    0 16px 34px rgba(15, 15, 17, 0.1);
+      }
+
+      .sponsor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-card {
+        position: sticky;
+        border-radius: 26px;
+        box-shadow: 0 -12px 28px rgba(15, 15, 17, 0.09),
+                    0 18px 38px rgba(15, 15, 17, 0.12);
+        transform-origin: top center;
+        will-change: transform;
+      }
+
+      .stack-1 { top: 14px; z-index: 10; }
+      .stack-2 { top: 24px; z-index: 20; }
+      .stack-3 { top: 34px; z-index: 30; }
+      .stack-4 { top: 44px; z-index: 40; }
+      .stack-5 { top: 54px; z-index: 50; }
+      .stack-6 { top: 64px; z-index: 60; }
+
+      .card {
+        padding: 1.55rem 1.35rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .stat-value {
+        font-size: 1.45rem;
+      }
+      .time-number {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR SOLO CON LOGO (SE OCULTA AL BAJAR Y REAPARECE AL SUBIR) -->
+  <header id="topBar" class="top-bar">
+    <a href="#top" class="brand-logo-slot" aria-label="Logo Hassiel Barriga">
+      <img src="logo.png" alt="Logo Hassiel Barriga">
+    </a>
+
+    <nav class="top-nav">
+      <a href="#perfil">Perfil</a>
+      <a href="#logros">Logros</a>
+      <a href="#patrocinadores">Patrocinadores</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- CARRUSEL A PANTALLA COMPLETA CON DIFUMINADO INFERIOR -->
+  <div id="top" class="fullscreen-carousel" aria-label="Carrusel principal a pantalla completa">
+    <div id="carouselTrack" class="carousel-track">
+      <!-- IMAGEN 1 -->
+      <div class="carousel-slide">
+        <img src="imagen-1.jpg" alt="Hassiel Leonardo Barriga Jimenez">
+      </div>
+
+      <!-- IMAGEN 2 -->
+      <div class="carousel-slide">
+        <img src="imagen-2.jpg" alt="Hassiel Leonardo Barriga Jimenez en combate">
+      </div>
+    </div>
+
+    <div class="carousel-fade-bottom"></div>
+
+    <div class="carousel-dots" role="tablist" aria-label="Seleccionar imagen">
+      <button class="carousel-dot active" data-slide="0" aria-label="Imagen 1"></button>
+      <button class="carousel-dot" data-slide="1" aria-label="Imagen 2"></button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TARJETA 1: PRESENTACIÓN CON IMAGEN DE RING A TODA LA SECCIÓN -->
+    <section id="perfil" class="card sheet-section stack-card stack-1 profile-ring-full">
+      <div class="profile-ring-content">
+        <div class="badge">Boxeador Profesional • Récord 2 - 0 • Mexicali, B.C.</div>
+        <h1>HASSIEL LEONARDO <span>BARRIGA JIMENEZ</span></h1>
+        <p class="subtitle">
+          Boxeador profesional mexicano invicto (2 - 0, 2 KO) con debut el 20 de junio de 2025 por nocaut en el segundo asalto y segunda victoria por nocaut técnico (TKO), respaldado por trayectoria de selección estatal, nacional e internacional. En busca de marcas y patrocinadores que impulsen su carrera profesional.
+        </p>
+        <div class="actions">
+          <a
+            href="https://wa.me/526866487207?text=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Impulsar como Patrocinador
+          </a>
+          <a href="#contacto" class="btn btn-outline">Contacto Directo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETA 2: MÉTRICAS CLAVE -->
+    <section class="sheet-section stats-grid stack-card stack-2">
+      <div class="stat-box featured">
+        <div class="stat-value">2 - 0</div>
+        <div class="stat-label">Récord Profesional</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">2 KO</div>
+        <div class="stat-label">1 KO • 1 TKO</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">20 Jun 2025</div>
+        <div class="stat-label">Debut Profesional</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Mexicali, BC</div>
+        <div class="stat-label">Origen y Base</div>
+      </div>
+    </section>
+
+    <!-- TARJETAS 3 Y 4: LOGROS DEPORTIVOS Y FICHA -->
+    <section id="logros" class="two-col">
+      <div class="card sheet-section stack-card stack-3">
+        <h2>Logros Deportivos</h2>
+        <ul class="achievements-list">
+          <li>Boxeador Profesional Invicto (2 - 0, 2 KO) — Debut: 20 de junio de 2025</li>
+          <li>Victoria por KO en el segundo asalto en su debut profesional</li>
+          <li>Segunda victoria profesional por TKO (Nocaut Técnico)</li>
+          <li>Selección Nacional 2023</li>
+          <li>Medalla de Oro Continental — Cali, Colombia 2023</li>
+          <li>Medalla de Oro Festival Olímpico 2022</li>
+          <li>Medalla de Oro Festival Olímpico 2023</li>
+          <li>Selección Baja x6</li>
+          <li>Campeón Guerra en la Frontera x3</li>
+          <li>Clasificado al Mundial en Yerebán, Armenia 2023</li>
+          <li>Clasificado a eliminatoria rumbo a Juegos Olímpicos Juveniles 2026</li>
+        </ul>
+      </div>
+
+      <div class="card sheet-section stack-card stack-4">
+        <h2>Ficha y Contacto</h2>
+        <ul class="specs-list">
+          <li><span>Nombre Completo</span><span>Hassiel Leonardo Barriga Jimenez</span></li>
+          <li><span>Estatus Actual</span><span>Boxeador Profesional</span></li>
+          <li><span>Récord Profesional</span><span>2 - 0 (2 KO: 1 KO / 1 TKO)</span></li>
+          <li><span>Debut Profesional</span><span>20 de junio de 2025</span></li>
+          <li><span>Ciudad</span><span>Mexicali, Baja California, México</span></li>
+          <li>
+            <span>Correo</span>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=hassielbarriga5@gmail.com&su=Patrocinio%20-%20Hassiel%20Barriga&body=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-link"
+            >
+              <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>hassielbarriga5@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <span>Teléfono</span>
+            <a
+              href="https://wa.me/526866487207?text=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-link"
+            >
+              <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>686 648 7207</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TARJETA 5: BUSCANDO PATROCINADORES -->
+    <section id="patrocinadores" class="card sheet-section stack-card stack-5 sponsor-card-full">
+      <div class="sponsor-content">
+        <div class="badge">Alianzas Comerciales • Rumbo al Cuadrilátero</div>
+        <h2>Buscando Patrocinadores</h2>
+        <div class="promo-highlight">
+          19 de diciembre de 2026 • ¡Quedan tres semanas para patrocinarlo!
+        </div>
+        <p class="subtitle" style="color: var(--text-main); font-weight: 500; margin-bottom: 1rem;">
+          ¡Súmate al equipo de Hassiel Barriga (<strong>2 - 0, 2 KO</strong>)! Su próxima aparición en el cuadrilátero es este <strong>19 de diciembre de 2026</strong> y tienes aproximadamente <strong>tres semanas</strong> para apartar tu lugar en el short, bata, campamento y difusión antes de que se agoten los espacios.
+        </p>
+
+        <!-- CRONÓMETRO EN ROSA PASTEL (CUADROS DE TIEMPO EN BLANCO) -->
+        <div id="countdownBox" class="countdown-box" aria-live="polite">
+          <div id="confettiLayer" class="confetti-layer"></div>
+
+          <div id="countdownActiveView">
+            <div class="countdown-header">
+              <span>Cuenta regresiva hasta el 19 de diciembre de 2026</span>
+              <span id="countdownStatus" class="countdown-live-pill">Actualización diaria en vivo</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="time-unit">
+                <div id="daysLeft" class="time-number">--</div>
+                <div class="time-label">Días</div>
+              </div>
+              <div class="time-unit">
+                <div id="hoursLeft" class="time-number">--</div>
+                <div class="time-label">Horas</div>
+              </div>
+              <div class="time-unit">
+                <div id="minutesLeft" class="time-number">--</div>
+                <div class="time-label">Minutos</div>
+              </div>
+              <div class="time-unit">
+                <div id="secondsLeft" class="time-number">--</div>
+                <div class="time-label">Segundos</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANIMACIÓN CUANDO TERMINA LA CUENTA REGRESIVA -->
+          <div id="victoryBanner" class="victory-banner">
+            <span class="victory-kicker">19 de Diciembre de 2026 • Día de Combate</span>
+            <h3>¡VAMOS POR ESA <span>TERCERA VICTORIA</span>!</h3>
+            <p>Hassiel Leonardo Barriga Jimenez sube al cuadrilátero rumbo al 3 - 0 invicto.</p>
+          </div>
+        </div>
+
+        <div class="sponsor-grid">
+          <div class="sponsor-tier">
+            <strong>Short y Bata Oficial</strong>
+            <p>Tu marca en los espacios del short y esquina para el 19 de diciembre de 2026.</p>
+          </div>
+          <div class="sponsor-tier">
+            <strong>Campamento y Preparación</strong>
+            <p>Apoyo directo a su cierre de campamento y preparación física hacia el ring.</p>
+          </div>
+          <div class="sponsor-tier">
+            <strong>Redes y Difusión</strong>
+            <p>Presencia en publicaciones, pesaje, transmisión y cobertura de la pelea.</p>
+          </div>
+        </div>
+        <div class="actions" style="margin-top: 1.35rem;">
+          <a
+            href="https://wa.me/526866487207?text=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Patrocinar Ahora por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETA 6: SECCIÓN DE CONTACTO CON ÍCONOS DE WHATSAPP Y GMAIL -->
+    <section id="contacto" class="card sheet-section stack-card stack-6 contact-card">
+      <div>
+        <strong style="font-size: 1.08rem;">Hassiel Leonardo Barriga Jimenez</strong>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Mexicali, Baja California, México • Boxeo Profesional</p>
+      </div>
+
+      <div class="contact-links">
+        <a
+          href="https://wa.me/526866487207?text=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-link"
+        >
+          <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=hassielbarriga5@gmail.com&su=Patrocinio%20-%20Hassiel%20Barriga&body=Hola%20Hassiel%2C%20estoy%20interesado%20en%20patrocinarte.%20Vi%20tu%20perfil%20rumbo%20al%2019%20de%20diciembre%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20opciones%20de%20patrocinio%20para%20tu%20equipo."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-link"
+        >
+          <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Gmail</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA EN COLOR NEGRO CON INSTAGRAM CENTRADO -->
+  <footer class="site-footer-black">
+    <span class="footer-black-label">Red Social Oficial</span>
+    <a
+      href="https://www.instagram.com/hassiel__b/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-ig-center"
+      aria-label="Instagram de Hassiel Barriga @hassiel__b"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>@hassiel__b</span>
+    </a>
+    <p class="footer-black-copy">Hassiel Leonardo Barriga Jimenez • Boxeo Profesional • Mexicali, B.C.</p>
+  </footer>
+
+  <script>
+    // 1. Barra superior: se oculta al bajar y reaparece al subir
+    const topBar = document.getElementById('topBar');
+    let lastScrollY = window.scrollY;
+
+    // 2. Efecto de profundidad (scale) en tarjetas apiladas tipo Mercado Pago en celular
+    const stackCards = document.querySelectorAll('.stack-card');
+
+    function updateStackScale() {
+      if (window.innerWidth > 820) {
+        stackCards.forEach(card => {
+          card.style.transform = '';
+        });
+        return;
+      }
+
+      stackCards.forEach((card, index) => {
+        const nextCard = stackCards[index + 1];
+        if (!nextCard) return;
+
+        const rect = card.getBoundingClientRect();
+        const nextRect = nextCard.getBoundingClientRect();
+        const stickyTop = parseFloat(getComputedStyle(card).top) || 14;
+
+        if (rect.top <= stickyTop + 2) {
+          const overlap = Math.max(0, (stickyTop + 260) - nextRect.top);
+          const progress = Math.min(1, overlap / 260);
+          const scale = 1 - (progress * 0.045);
+          card.style.transform = `scale(${scale.toFixed(4)})`;
+        } else {
+          card.style.transform = '';
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 90 && currentScrollY > lastScrollY) {
+        topBar.classList.add('is-hidden');
+      } else if (currentScrollY < lastScrollY) {
+        topBar.classList.remove('is-hidden');
+      }
+      lastScrollY = currentScrollY;
+
+      updateStackScale();
+    }, { passive: true });
+
+    window.addEventListener('resize', updateStackScale);
+
+    // 3. Carrusel automático de 2 imágenes a pantalla completa
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let activeIndex = 0;
+    const totalSlides = 2;
+
+    function goToSlide(index) {
+      activeIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${activeIndex * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === activeIndex);
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.dataset.slide));
+      });
+    });
+
+    setInterval(() => {
+      goToSlide(activeIndex + 1);
+    }, 4000);
+
+    // 4. Descubrir cada sección suavemente al entrar en pantalla
+    const sheetSections = document.querySelectorAll('.sheet-section');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -20px 0px'
+    });
+
+    sheetSections.forEach(el => observer.observe(el));
+
+    // 5. Cronómetro hasta el 19 de diciembre de 2026 + animación final de tercera victoria
+    const targetDate = new Date(2026, 11, 19, 0, 0, 0).getTime();
+    const countdownBox = document.getElementById('countdownBox');
+    const countdownActiveView = document.getElementById('countdownActiveView');
+    const victoryBanner = document.getElementById('victoryBanner');
+    const confettiLayer = document.getElementById('confettiLayer');
+    const daysEl = document.getElementById('daysLeft');
+    const hoursEl = document.getElementById('hoursLeft');
+    const minutesEl = document.getElementById('minutesLeft');
+    const secondsEl = document.getElementById('secondsLeft');
+    const statusEl = document.getElementById('countdownStatus');
+    let celebrationTriggered = false;
+
+    function pad2(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function triggerVictoryAnimation() {
+      if (celebrationTriggered) return;
+      celebrationTriggered = true;
+
+      countdownActiveView.style.display = 'none';
+      victoryBanner.classList.add('is-shown');
+      countdownBox.classList.add('fight-day-active');
+
+      const colors = ['#f4a4c0', '#0f0f11', '#ffffff', '#d96b94'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
+        piece.style.animationDelay = `${Math.random() * 1.2}s`;
+        confettiLayer.appendChild(piece);
+      }
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        triggerVictoryAnimation();
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = pad2(days);
+      hoursEl.textContent = pad2(hours);
+      minutesEl.textContent = pad2(minutes);
+      secondsEl.textContent = pad2(seconds);
+
+      const weeksLeft = (days / 7).toFixed(1);
+      statusEl.textContent = `Faltan ${days} días (~${weeksLeft} sem)`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
